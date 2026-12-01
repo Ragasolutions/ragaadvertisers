@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  /* Modern Light Theme Tokens (centralized for easy refinement) */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f7f4;
+  --color-brand-green: #55b202;
+  --color-brand-green-hover: #479602;
+  --color-brand-green-tint: #eef7e6;
+  --color-text-primary: #171717;
+  --color-text-secondary: #666666;
+  --color-border-subtle: #e8eae6;
+  --color-footer-bg: #171717;
+  --color-footer-bottom: #121212;
+  --shadow-card: 0 4px 20px -2px rgba(23, 23, 23, 0.06);
+  --shadow-header: 0 2px 16px -2px rgba(23, 23, 23, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--color-bg-primary);
+  --color-surface: var(--color-bg-secondary);
+  --color-brand: var(--color-brand-green);
+  --color-brand-hover: var(--color-brand-green-hover);
+  --color-brand-tint: var(--color-brand-green-tint);
+  --color-ink: var(--color-text-primary);
+  --color-muted: var(--color-text-secondary);
+  --color-border-light: var(--color-border-subtle);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-script-accent), cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    color: var(--color-text-primary);
+  }
+}
