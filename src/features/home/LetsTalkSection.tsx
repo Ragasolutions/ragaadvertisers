@@ -9,7 +9,7 @@ export function LetsTalkSection() {
   return (
     <section
       aria-labelledby="lets-talk-heading"
-      className="relative overflow-hidden border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-secondary)] py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-[var(--color-border-subtle)] bg-[var(--color-bg-secondary)] py-24 sm:py-28"
     >
       <Image
         src={letsTalk.backgroundImage.src}
@@ -17,11 +17,11 @@ export function LetsTalkSection() {
         fill
         sizes="100vw"
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-20 select-none"
+        className="pointer-events-none object-cover object-center opacity-35 select-none"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-white/75"
+        className="pointer-events-none absolute inset-0 bg-white/60"
       />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">

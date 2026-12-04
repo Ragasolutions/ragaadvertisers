@@ -12,6 +12,7 @@ interface CarouselProps {
   mobilePerPage?: number;
   showCounter?: boolean;
   controlsPosition?: "bottom" | "sides" | "dots-only";
+  autoplayMs?: number;
   gridGapClassName?: string;
   className?: string;
 }
@@ -25,6 +26,17 @@ function getViewportMode(): ViewportMode {
   return "desktop";
 }
 
+function getPerPageForMode(
+  mode: ViewportMode,
+  desktopPerPage: number,
+  tabletPerPage: number,
+  mobilePerPage: number
+): number {
+  if (mode === "mobile") return mobilePerPage;
+  if (mode === "tablet") return tabletPerPage;
+  return desktopPerPage;
+}
+
 export function Carousel({
   slides,
   ariaLabel,
@@ -33,11 +45,13 @@ export function Carousel({
   mobilePerPage = 1,
   showCounter = false,
   controlsPosition = "bottom",
+  autoplayMs,
   gridGapClassName = "gap-5",
   className,
 }: CarouselProps) {
   const [pageIndex, setPageIndex] = useState(0);
   const [itemsPerView, setItemsPerView] = useState<ViewportMode>("desktop");
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     const updateMode = () => {
@@ -51,27 +65,62 @@ export function Carousel({
     };
   }, []);
 
-  const getPerPage = (mode: ViewportMode) => {
-    if (mode === "mobile") return mobilePerPage;
-    if (mode === "tablet") return tabletPerPage;
-    return desktopPerPage;
-  };
-
-  const activePerPage = getPerPage(itemsPerView);
+  const activePerPage = getPerPageForMode(
+    itemsPerView,
+    desktopPerPage,
+    tabletPerPage,
+    mobilePerPage
+  );
   const totalPages = Math.max(1, Math.ceil(slides.length / activePerPage));
   const safePage = Math.min(pageIndex, totalPages - 1);
+
+  useEffect(() => {
+    if (!autoplayMs || autoplayMs <= 0 || isPaused || totalPages <= 1) {
+      return;
+    }
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const timerId = window.setInterval(() => {
+      const mode = getViewportMode();
+      const count = Math.max(
+        1,
+        Math.ceil(
+          slides.length /
+            getPerPageForMode(mode, desktopPerPage, tabletPerPage, mobilePerPage)
+        )
+      );
+      setPageIndex((prev) => (prev + 1) % count);
+    }, autoplayMs);
+
+    return () => window.clearInterval(timerId);
+  }, [autoplayMs, isPaused, slides.length, totalPages, mobilePerPage, tabletPerPage, desktopPerPage]);
 
   const handlePrev = () => {
     const mode = getViewportMode();
     setItemsPerView(mode);
-    const count = Math.max(1, Math.ceil(slides.length / getPerPage(mode)));
+    const count = Math.max(
+      1,
+      Math.ceil(
+        slides.length /
+          getPerPageForMode(mode, desktopPerPage, tabletPerPage, mobilePerPage)
+      )
+    );
     setPageIndex((prev) => (prev - 1 + count) % count);
   };
 
   const handleNext = () => {
     const mode = getViewportMode();
     setItemsPerView(mode);
-    const count = Math.max(1, Math.ceil(slides.length / getPerPage(mode)));
+    const count = Math.max(
+      1,
+      Math.ceil(
+        slides.length /
+          getPerPageForMode(mode, desktopPerPage, tabletPerPage, mobilePerPage)
+      )
+    );
     setPageIndex((prev) => (prev + 1) % count);
   };
 
@@ -128,6 +177,10 @@ export function Carousel({
         role="region"
         aria-roledescription="carousel"
         aria-label={ariaLabel}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
         className={cn("flex items-center gap-2 sm:gap-4", className)}
       >
         {totalPages > 1 && (
@@ -162,6 +215,10 @@ export function Carousel({
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
       className={cn("flex flex-col gap-6", className)}
     >
       <div className={gridColsClass}>{visibleSlides}</div>

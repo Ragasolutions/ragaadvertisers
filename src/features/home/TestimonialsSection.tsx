@@ -13,12 +13,10 @@ export function TestimonialsSection() {
       className="flex h-full flex-col justify-between rounded-xl bg-[var(--color-brand-green)] p-7 text-white shadow-sm sm:p-9"
     >
       <div>
-        <span
+        <Quote
+          className="h-9 w-9 fill-current text-white/95"
           aria-hidden="true"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 text-white"
-        >
-          <Quote className="h-5 w-5" />
-        </span>
+        />
 
         <p className="mt-5 text-sm leading-relaxed text-white/95 sm:text-base">
           {item.quote}
@@ -61,6 +59,7 @@ export function TestimonialsSection() {
             desktopPerPage={2}
             tabletPerPage={1}
             mobilePerPage={1}
+            autoplayMs={6500}
           />
         </div>
       </div>

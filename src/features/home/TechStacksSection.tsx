@@ -8,21 +8,17 @@ export function TechStacksSection() {
   const slides = techStacks.items.map((item) => (
     <div
       key={item.name}
-      className="flex h-36 flex-col items-center justify-center gap-2 rounded-2xl border border-[var(--color-border-subtle)] bg-white p-4 text-center shadow-xs transition-colors hover:border-[var(--color-brand-green)]"
+      className="mx-auto flex h-36 w-full max-w-[195px] items-center justify-center rounded-2xl border border-[var(--color-text-primary)]/20 bg-white p-4 text-center shadow-xs transition-colors hover:border-[var(--color-brand-green)]"
     >
-      <div className="flex h-20 w-full items-center justify-center">
-        <Image
-          src={item.image.src}
-          alt={item.image.alt}
-          width={item.image.width}
-          height={item.image.height}
-          sizes="(min-width: 1024px) 180px, 33vw"
-          className="max-h-20 w-auto object-contain"
-        />
-      </div>
-      <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-        {item.name}
-      </p>
+      <Image
+        src={item.image.src}
+        alt={item.image.alt}
+        width={item.image.width}
+        height={item.image.height}
+        sizes="(min-width: 1024px) 195px, 33vw"
+        className="max-h-24 w-auto object-contain"
+      />
+      <span className="sr-only">{item.name}</span>
     </div>
   ));
 

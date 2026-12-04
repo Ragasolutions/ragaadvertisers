@@ -8,15 +8,15 @@ export function CredentialsSection() {
   const slides = credentials.map((item) => (
     <div
       key={item.id}
-      className="flex h-28 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-white p-3 transition-colors hover:border-[var(--color-brand-green)]"
+      className="mx-auto flex h-32 w-full max-w-[190px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--color-text-primary)]/65 bg-white p-3.5 transition-colors hover:border-[var(--color-brand-green)]"
     >
       <Image
         src={item.image.src}
         alt={item.image.alt}
         width={item.image.width}
         height={item.image.height}
-        sizes="(min-width: 1024px) 200px, 33vw"
-        className="max-h-20 w-auto object-contain"
+        sizes="(min-width: 1024px) 190px, 33vw"
+        className="max-h-24 w-auto object-contain"
       />
     </div>
   ));
@@ -30,7 +30,7 @@ export function CredentialsSection() {
         <h2 id="credentials-heading" className="sr-only">
           Certifications and Partner Credentials
         </h2>
-        <div className="rounded-2xl border-2 border-[var(--color-brand-green)] bg-white px-4 py-5 shadow-xs sm:px-8 sm:py-6">
+        <div className="rounded-2xl border-2 border-[var(--color-brand-green)] bg-white px-4 py-6 shadow-xs sm:px-8 sm:py-7">
           <Carousel
             slides={slides}
             ariaLabel="Partner credentials"

@@ -36,6 +36,7 @@ export function GlobalClientsSection() {
           <SectionHeading
             id="global-clients-heading"
             title={globalClients.heading}
+            showDivider={false}
           />
 
           <div className="mt-10 flex flex-col gap-6">

@@ -7,7 +7,7 @@ export function HeroSection() {
   const { hero } = homeContent;
 
   return (
-    <section className="relative flex min-h-[540px] items-center overflow-hidden border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] pt-16 pb-12 sm:min-h-[620px] sm:pt-20 sm:pb-14 lg:min-h-[680px]">
+    <section className="relative flex min-h-[600px] items-center overflow-hidden border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-primary)] pt-16 pb-12 sm:min-h-[680px] sm:pt-20 sm:pb-14 lg:min-h-[750px]">
       <Image
         src={hero.backgroundImage.src}
         alt={hero.backgroundImage.alt}
@@ -15,11 +15,11 @@ export function HeroSection() {
         priority
         sizes="100vw"
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-20 select-none"
+        className="pointer-events-none object-cover object-center opacity-35 select-none"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/85 via-white/75 to-white/95"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/70 via-white/55 to-white/85"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-4 text-center sm:px-6 lg:px-8">
@@ -35,7 +35,7 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[var(--color-text-primary)]/85 sm:text-lg">
+        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed font-medium text-[var(--color-text-primary)]/90 sm:text-lg">
           {hero.description}
         </p>
 
@@ -51,7 +51,7 @@ export function HeroSection() {
 
         <div
           aria-hidden="true"
-          className="mx-auto mt-12 h-10 w-0.5 rounded-full bg-[var(--color-brand-green)]"
+          className="mx-auto mt-14 h-10 w-0.5 rounded-full bg-[var(--color-brand-green)]"
         />
       </div>
     </section>

@@ -68,13 +68,29 @@ export function HeaderNav({
   }, []);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileMenuOpen) return;
+
+    const scrollY = window.scrollY;
+    const html = document.documentElement;
+    const body = document.body;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+
     return () => {
-      document.body.style.overflow = "";
+      html.style.overflow = "";
+      body.style.overflow = "";
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      window.scrollTo({ top: scrollY, behavior: "auto" });
     };
   }, [mobileMenuOpen]);
 
@@ -92,12 +108,15 @@ export function HeaderNav({
   };
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full border-b border-[var(--color-border-subtle)] bg-white transition-shadow duration-200",
-        isScrolled && "shadow-[var(--shadow-header)]"
-      )}
-    >
+    <>
+      {mobileMenuOpen && <div aria-hidden="true" className="h-20 lg:hidden" />}
+      <header
+        className={cn(
+          "z-50 w-full border-b border-[var(--color-border-subtle)] bg-white transition-shadow duration-200",
+          mobileMenuOpen ? "fixed inset-x-0 top-0" : "sticky top-0",
+          isScrolled && "shadow-[var(--shadow-header)]"
+        )}
+      >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -242,7 +261,7 @@ export function HeaderNav({
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 top-20 bottom-0 z-50 overflow-y-auto border-t border-[var(--color-border-subtle)] bg-white px-4 py-5 lg:hidden"
+          className="fixed inset-x-0 top-20 bottom-0 z-50 overflow-y-auto overscroll-contain border-t border-[var(--color-border-subtle)] bg-white px-4 py-5 lg:hidden"
         >
             <ul className="flex flex-col gap-1">
               {items.map((item) => {
@@ -338,5 +357,6 @@ export function HeaderNav({
           </nav>
       )}
     </header>
+    </>
   );
 }
