@@ -1,14 +1,49 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { servicesSchema, servicesSeo } from "@/content/services";
+import { LetsTalkSection } from "@/features/home/LetsTalkSection";
+import { ServicesDirectorySection } from "@/features/services/ServicesDirectorySection";
+import { ServicesFaqSection } from "@/features/services/ServicesFaqSection";
+import { ServicesHeroIntroSection } from "@/features/services/ServicesHeroIntroSection";
+import { ServicesTestimonialsSection } from "@/features/services/ServicesTestimonialsSection";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: servicesSeo.title,
+  description: servicesSeo.description,
+  canonicalPath: servicesSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: "website",
+});
 
 export const metadata: Metadata = {
-  title: "Services",
-  alternates: { canonical: "/service/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    images: [
+      {
+        url: servicesSeo.ogImage.url,
+        width: servicesSeo.ogImage.width,
+        height: servicesSeo.ogImage.height,
+        alt: servicesSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [servicesSeo.ogImage.url],
+  },
 };
 
 export default function ServicePage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">Services</h1>
+    <main>
+      <JsonLd data={servicesSchema} />
+      <ServicesHeroIntroSection />
+      <ServicesDirectorySection />
+      <ServicesTestimonialsSection />
+      <ServicesFaqSection />
+      <LetsTalkSection />
     </main>
   );
 }
