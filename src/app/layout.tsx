@@ -3,6 +3,8 @@ import { Architects_Daughter, Hind, Poppins } from "next/font/google";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { globalSiteSchema } from "@/content/site";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
@@ -59,6 +61,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${hind.variable} ${architectsDaughter.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[var(--color-bg-primary)] text-[var(--color-text-primary)] antialiased">
+        <JsonLd data={globalSiteSchema} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[var(--color-brand-green)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

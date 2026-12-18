@@ -72,45 +72,6 @@ export const aboutUsSchema: Record<string, unknown> = {
         },
       ],
     },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: `${SITE_URL}/`,
-      name: "Raga Advertisers",
-      inLanguage: "en-US",
-      publisher: {
-        "@id": `${SITE_URL}/#organization`,
-      },
-    },
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Raga Advertisers",
-      url: `${SITE_URL}/`,
-      telephone: CONTACT_CONFIG.primaryPhone,
-      email: CONTACT_CONFIG.email,
-      founder: {
-        "@type": "Person",
-        name: "Gaurav Jaitley",
-        jobTitle: "Managing Director / Founder",
-      },
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/images/brand/raga-logo.png`,
-        width: 1011,
-        height: 354,
-        caption: "Raga Advertisers",
-      },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "SCO 81, Sector 12",
-        addressLocality: "Panchkula",
-        addressRegion: "Haryana",
-        postalCode: "134112",
-        addressCountry: "IN",
-      },
-      sameAs: siteConfig.footer.socials.map((social) => social.href),
-    },
   ],
 };
 

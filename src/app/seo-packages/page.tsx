@@ -1,14 +1,44 @@
 import type { Metadata } from "next";
+import {
+  seoPackagesContent,
+  seoPackagesSchema,
+  seoPackagesSeo,
+} from "@/content/seo-packages";
+import { PricingPageTemplate } from "@/features/pricing-template/PricingPageTemplate";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: seoPackagesSeo.title,
+  description: seoPackagesSeo.description,
+  canonicalPath: seoPackagesSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: "website",
+});
 
 export const metadata: Metadata = {
-  title: "SEO Packages",
-  alternates: { canonical: "/seo-packages/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    images: [
+      {
+        url: seoPackagesSeo.ogImage.url,
+        width: seoPackagesSeo.ogImage.width,
+        height: seoPackagesSeo.ogImage.height,
+        alt: seoPackagesSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [seoPackagesSeo.ogImage.url],
+  },
 };
 
 export default function SeoPackagesPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">SEO Packages</h1>
-    </main>
+    <PricingPageTemplate
+      config={seoPackagesContent}
+      schema={seoPackagesSchema}
+    />
   );
 }

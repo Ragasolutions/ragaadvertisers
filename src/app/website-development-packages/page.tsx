@@ -1,16 +1,44 @@
 import type { Metadata } from "next";
+import {
+  websiteDevelopmentContent,
+  websiteDevelopmentSchema,
+  websiteDevelopmentSeo,
+} from "@/content/website-development-packages";
+import { PricingPageTemplate } from "@/features/pricing-template/PricingPageTemplate";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: websiteDevelopmentSeo.title,
+  description: websiteDevelopmentSeo.description,
+  canonicalPath: websiteDevelopmentSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: "website",
+});
 
 export const metadata: Metadata = {
-  title: "Website Development Packages",
-  alternates: { canonical: "/website-development-packages/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    images: [
+      {
+        url: websiteDevelopmentSeo.ogImage.url,
+        width: websiteDevelopmentSeo.ogImage.width,
+        height: websiteDevelopmentSeo.ogImage.height,
+        alt: websiteDevelopmentSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [websiteDevelopmentSeo.ogImage.url],
+  },
 };
 
 export default function WebsiteDevelopmentPackagesPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">
-        Website Development Packages
-      </h1>
-    </main>
+    <PricingPageTemplate
+      config={websiteDevelopmentContent}
+      schema={websiteDevelopmentSchema}
+    />
   );
 }
