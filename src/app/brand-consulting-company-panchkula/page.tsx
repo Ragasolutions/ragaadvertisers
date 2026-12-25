@@ -1,16 +1,47 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/ui/JsonLd";
+import {
+  brandConsultingSchema,
+  brandConsultingSeo,
+} from "@/content/brand-consulting";
+import { BrandConsultingLayoutSection } from "@/features/brand-consulting/BrandConsultingLayoutSection";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: brandConsultingSeo.title,
+  description: brandConsultingSeo.description,
+  canonicalPath: brandConsultingSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: brandConsultingSeo.openGraph.type,
+});
 
 export const metadata: Metadata = {
-  title: "Brand Consulting Company in Panchkula",
-  alternates: { canonical: "/brand-consulting-company-panchkula/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: brandConsultingSeo.openGraph.title,
+    description: brandConsultingSeo.openGraph.description,
+    url: brandConsultingSeo.openGraph.url,
+    images: [
+      {
+        url: brandConsultingSeo.ogImage.url,
+        width: brandConsultingSeo.ogImage.width,
+        height: brandConsultingSeo.ogImage.height,
+        alt: brandConsultingSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [brandConsultingSeo.ogImage.url],
+  },
 };
 
 export default function BrandConsultingPanchkulaPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">
-        Brand Consulting Company in Panchkula
-      </h1>
+    <main>
+      <JsonLd data={brandConsultingSchema} />
+      <BrandConsultingLayoutSection />
     </main>
   );
 }

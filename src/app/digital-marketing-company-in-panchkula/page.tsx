@@ -1,16 +1,47 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/ui/JsonLd";
+import {
+  digitalMarketingCompanySchema,
+  digitalMarketingCompanySeo,
+} from "@/content/digital-marketing-company";
+import { DigitalMarketingCompanyLayoutSection } from "@/features/digital-marketing-company/DigitalMarketingCompanyLayoutSection";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: digitalMarketingCompanySeo.title,
+  description: digitalMarketingCompanySeo.description,
+  canonicalPath: digitalMarketingCompanySeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: digitalMarketingCompanySeo.openGraph.type,
+});
 
 export const metadata: Metadata = {
-  title: "Digital Marketing Company in Panchkula",
-  alternates: { canonical: "/digital-marketing-company-in-panchkula/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: digitalMarketingCompanySeo.openGraph.title,
+    description: digitalMarketingCompanySeo.openGraph.description,
+    url: digitalMarketingCompanySeo.openGraph.url,
+    images: [
+      {
+        url: digitalMarketingCompanySeo.ogImage.url,
+        width: digitalMarketingCompanySeo.ogImage.width,
+        height: digitalMarketingCompanySeo.ogImage.height,
+        alt: digitalMarketingCompanySeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [digitalMarketingCompanySeo.ogImage.url],
+  },
 };
 
 export default function DigitalMarketingPanchkulaPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">
-        Digital Marketing Company in Panchkula
-      </h1>
+    <main>
+      <JsonLd data={digitalMarketingCompanySchema} />
+      <DigitalMarketingCompanyLayoutSection />
     </main>
   );
 }

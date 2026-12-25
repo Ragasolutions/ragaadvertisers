@@ -1,16 +1,47 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/ui/JsonLd";
+import {
+  leadGenerationSchema,
+  leadGenerationSeo,
+} from "@/content/lead-generation";
+import { LeadGenerationLayoutSection } from "@/features/lead-generation/LeadGenerationLayoutSection";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: leadGenerationSeo.title,
+  description: leadGenerationSeo.description,
+  canonicalPath: leadGenerationSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: leadGenerationSeo.openGraph.type,
+});
 
 export const metadata: Metadata = {
-  title: "Lead Generation Services in Panchkula",
-  alternates: { canonical: "/lead-generation-services-in-panchkula/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: leadGenerationSeo.openGraph.title,
+    description: leadGenerationSeo.openGraph.description,
+    url: leadGenerationSeo.openGraph.url,
+    images: [
+      {
+        url: leadGenerationSeo.ogImage.url,
+        width: leadGenerationSeo.ogImage.width,
+        height: leadGenerationSeo.ogImage.height,
+        alt: leadGenerationSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [leadGenerationSeo.ogImage.url],
+  },
 };
 
 export default function LeadGenerationPanchkulaPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">
-        Lead Generation Services in Panchkula
-      </h1>
+    <main>
+      <JsonLd data={leadGenerationSchema} />
+      <LeadGenerationLayoutSection />
     </main>
   );
 }

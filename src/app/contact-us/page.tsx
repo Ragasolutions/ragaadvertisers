@@ -1,14 +1,44 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { contactUsSchema, contactUsSeo } from "@/content/contact-us";
+import { ContactUsLayoutSection } from "@/features/contact-us/ContactUsLayoutSection";
+import { buildMetadata } from "@/lib/seo";
+
+const baseMetadata = buildMetadata({
+  title: contactUsSeo.title,
+  description: contactUsSeo.description,
+  canonicalPath: contactUsSeo.canonicalPath,
+  useAbsoluteTitle: true,
+  openGraphType: contactUsSeo.openGraph.type,
+});
 
 export const metadata: Metadata = {
-  title: "Contact Us",
-  alternates: { canonical: "/contact-us/" },
+  ...baseMetadata,
+  openGraph: {
+    ...baseMetadata.openGraph,
+    title: contactUsSeo.openGraph.title,
+    description: contactUsSeo.openGraph.description,
+    url: contactUsSeo.openGraph.url,
+    images: [
+      {
+        url: contactUsSeo.ogImage.url,
+        width: contactUsSeo.ogImage.width,
+        height: contactUsSeo.ogImage.height,
+        alt: contactUsSeo.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    ...baseMetadata.twitter,
+    images: [contactUsSeo.ogImage.url],
+  },
 };
 
 export default function ContactUsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#1b1b1b]">Contact Us</h1>
+    <main>
+      <JsonLd data={contactUsSchema} />
+      <ContactUsLayoutSection />
     </main>
   );
 }
